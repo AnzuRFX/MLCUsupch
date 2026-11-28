@@ -1,3 +1,49 @@
+## Окружение
+
+Python заранее ставить не нужно. [uv](https://docs.astral.sh/uv/) сам скачивает CPython 3.12, создаёт `.venv` и ставит пакеты из `requirements.txt`. Команды запускаются из корня репозитория.
+
+Поставить `uv`, если его ещё нет.
+
+Windows, PowerShell:
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+macOS и Linux:
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+После установки открой новый терминал: установщик кладёт `uv` в `~/.local/bin`, и текущая сессия его ещё не видит.
+
+Собрать окружение:
+
+```bash
+uv python install 3.12
+uv venv .venv --python 3.12
+uv pip install -r requirements.txt --python .venv
+```
+
+`uv python install` скачивает интерпретатор. `uv venv` создаёт `.venv` на этом Python. `uv pip install` ставит зависимости внутрь него. Повторный `uv venv` пересоздаёт папку `.venv` заново.
+
+Активировать его в текущем терминале.
+
+Windows, PowerShell:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+macOS и Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+Те же шаги одним запуском: `powershell -ExecutionPolicy Bypass -File scripts/setup.ps1` или `bash scripts/setup.sh`.
+
 ## Описание
 
 Набор столбцов и краткая справка по ним. Ожидаемые целевые переменные: `Days for shipment (scheduled)` - `Days for shipment (real)` (или только `Days for shipment (real)`) и `Days for shipment (scheduled)` == `Days for shipment (real)`
