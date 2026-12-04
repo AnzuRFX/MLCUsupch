@@ -26,7 +26,7 @@ uv venv .venv --python 3.12
 uv pip install -r requirements.txt --python .venv
 ```
 
-`uv python install` скачивает интерпретатор. `uv venv` создаёт `.venv` на этом Python. `uv pip install` ставит зависимости внутрь него. Повторный `uv venv` пересоздаёт папку `.venv` заново.
+`uv python install` скачивает интерпретатор. `uv venv` создаёт `.venv` на этом Python. `uv pip install` ставит зависимости внутрь него, включая `pyarrow`. Без него `pandas.read_parquet` и `DataFrame.to_parquet` не работают. Повторный `uv venv` пересоздаёт папку `.venv` заново.
 
 Активировать его в текущем терминале.
 
@@ -46,86 +46,47 @@ source .venv/bin/activate
 
 ## Описание
 
-Набор столбцов и краткая справка по ним. Ожидаемые целевые переменные: `Days for shipment (scheduled)` - `Days for shipment (real)` (или только `Days for shipment (real)`) и `Days for shipment (scheduled)` == `Days for shipment (real)`
+Каталог финального релиза красных смещений 6dF Galaxy Survey (DR3), 124647 объектов. Набор столбцов и краткая справка по ним. Основная измеренная величина: `radial_velocity` (`cz`, км/с).
 
-## Заказ
-
-| Столбец | Описание |
-| --- | --- |
-| `Type` | Тип совершённой транзакции |
-| `Order Id` | Код заказа |
-| `Order Customer Id` | Код клиента в заказе |
-| `order date (DateOrders)` | Дата оформления заказа |
-| `Order Status` | Статус заказа: `COMPLETE`, `PENDING`, `CLOSED`, `PENDING_PAYMENT`, `CANCELED`, `PROCESSING`, `SUSPECTED_FRAUD`, `ON_HOLD`, `PAYMENT_REVIEW` |
-| `Order Item Id` | Код позиции заказа |
-| `Order Item Quantity` | Количество единиц товара в заказе |
-
-## Доставка
+## Объект и координаты
 
 | Столбец | Описание |
 | --- | --- |
-| `Days for shipping (real)` | Фактическое число дней доставки купленного товара |
-| `Days for shipment (scheduled)` | Запланированное число дней доставки купленного товара |
-| `Delivery Status` | Статус доставки: `Advance shipping`, `Late delivery`, `Shipping canceled`, `Shipping on time` |
-| `Late_delivery_risk` | Признак опоздания отправки: `1` — опоздание, `0` — без опоздания |
-| `shipping date (DateOrders)` | Точные дата и время отгрузки |
-| `Shipping Mode` | Способ доставки: `Standard Class`, `First Class`, `Second Class`, `Same Day` |
-| `Market` | Рынок, куда доставляется заказ: `Africa`, `Europe`, `LATAM`, `Pacific Asia`, `USCA` |
-| `Order City` | Город назначения заказа |
-| `Order Country` | Страна назначения заказа |
-| `Order State` | Штат региона, куда доставляется заказ |
-| `Order Region` | Регион доставки. Возможные значения: `Southeast Asia`, `South Asia`, `Oceania`, `Eastern Asia`, `West Asia`, `West of USA`, `US Center`, `West Africa`, `Central Africa`, `North Africa`, `Western Europe`, `Northern`, `Caribbean`, `South America`, `East Africa`, `Southern Europe`, `East of USA`, `Canada`, `Southern Africa`, `Central Asia`, `Europe`, `Central America`, `Eastern Europe`, `South of USA` |
+| `name` | Имя объекта по координатам J2000: `6dFGS gJHHMMSS.s±DDMMSS` |
+| `target_id` | Числовой идентификатор цели в базе 6dFGS, от 2 до 179260 |
+| `ra` | Прямое восхождение, градусы, эпоха J2000 |
+| `dec` | Склонение, градусы, эпоха J2000. Обзор южный, значения отрицательные |
+| `lii` | Галактическая долгота, градусы |
+| `bii` | Галактическая широта, градусы. Обзор покрывает \|b\| > 10° |
+| `program_id` | Номер программы, из которой взят объект: `1` - 2MASS K≤12.65, `3` - 2MASS H≤12.95, `4` - 2MASS J≤13.75, `5` - DENIS J≤14.00, `6` - DENIS I≤14.85, `7` - SuperCOSMOS rF<15.60, `8` - SuperCOSMOS bJ<16.75, `78` - Durham/UKST, `90` - скопление Шепли, `109` - Horologium, `113` - ROSAT, `116` - красные AGN 2MASS, `119` - HIPASS, `125` - SUMSS/NVSS, `126` - IRAS FSC, `129` - квазары Hamburg-ESO, `130` - квазары NVSS, `999` - цели, снятые с исходного списка |
 
-## Финансы
+## Фотометрия и класс
 
 | Столбец | Описание |
 | --- | --- |
-| `Sales` | Сумма продаж |
-| `Sales per customer` | Суммарные продажи по клиенту |
-| `Benefit per order` | Прибыль с оформленного заказа |
-| `Order Profit Per Order` | Прибыль по заказу |
-| `Order Item Total` | Итоговая сумма по заказу |
-| `Order Item Product Price` | Цена товаров без скидки |
-| `Order Item Discount` | Сумма скидки на позицию заказа |
-| `Order Item Discount Rate` | Процент скидки на позицию заказа |
-| `Order Item Profit Ratio` | Коэффициент прибыли по позиции заказа |
+| `bj_mag` | Звёздная величина в полосе bJ, перекалиброванный SuperCOSMOS. Меньше число - ярче объект. `0` не является настоящей яркостью |
+| `rf_mag` | Звёздная величина в полосе rF, перекалиброванный SuperCOSMOS. `0` не является настоящей яркостью |
+| `av` | Галактическое поглощение в полосе V, звёздные величины, карта Schlegel et al. 1998 |
+| `supercosmos_class` | Морфологический класс SuperCOSMOS: `1` - галактика, `2` - звезда, `3` - не классифицировано, `4` - шум. В файле встречается ещё `0`, в описании каталога такого кода нет |
 
-## Клиент
+## Красное смещение
 
 | Столбец | Описание |
 | --- | --- |
-| `Customer Id` | Идентификатор клиента |
-| `Customer Fname` | Имя клиента |
-| `Customer Lname` | Фамилия клиента |
-| `Customer Email` | Электронная почта клиента |
-| `Customer Password` | Замаскированный ключ клиента |
-| `Customer Segment` | Сегмент клиента: `Consumer`, `Corporate`, `Home Office` |
-| `Customer City` | Город, в котором клиент совершил покупку |
-| `Customer Country` | Страна, в которой клиент совершил покупку |
-| `Customer State` | Штат магазина, в котором зарегистрирована покупка |
-| `Customer Street` | Улица магазина, в котором зарегистрирована покупка |
-| `Customer Zipcode` | Почтовый индекс клиента |
+| `radial_velocity` | Лучшая скорость удаления `cz`, км/с. Отрицательные значения бывают у ближайших галактик |
+| `radial_velocity_error` | Ошибка `cz`, км/с. Для Q=4 около 45, для Q=3 около 55, у SDSS около 30, у 2dFGRS 89 или 123, у ZCAT - как в исходной работе. Непригодным измерениям ставят `0` |
+| `radial_velocity_qualflag` | Качество Q: `1` - непригодно, `2` - сомнительно, `3` - вероятное, `4` - надёжное, `6` - объект Галактики. Для анализа галактик берут `3` и `4`. `9` - не качество, а пометка, что скорость взята из SDSS или ZCAT |
+| `ref_radial_velocity` | Источник скорости: `1`…`99` - ZCAT, `126` - 6dFGS, `250` - SDSS, `392` - 2dFGRS, `0` - измерения нет или оно ненадёжное |
+| `num_total_measures` | Число спектров 6dFGS любого качества. `0` - своей скорости нет, взята литературная |
+| `num_highq_measure` | Сколько измерений с Q=`3` или `4` вошло в итоговую скорость |
+| `radial_velocity_compflag` | Сумма флагов согласия повторных измерений, порог 330 км/с: `0` - одно измерение или всё сошлось, `1` - расхождение спектров 6dFGS, в каталог положена медиана, `2` - расхождение с ZCAT, `4` - с 2dFGRS, `8` - с SDSS, оставлена скорость 6dFGS, `16` - согласие с ZCAT, `32` - с 2dFGRS, `64` - с SDSS |
+| `template_code` | Шаблон спектра: `1` и `2` - ранняя галактика, `3`, `4` и `5` - поздняя, `Z` - ZCAT, `T` - 2dFGRS, `S` - SDSS, `0` - недоступно. Повторные измерения склеены через `:`, например `3:3`. Встречаются и коды выше `5` |
+| `name_redshift_field` | Поле, из которого взято красное смещение: имя поля 6dFGS вроде `1704m844VRredz2`, либо `ZCAT`, `2dFGRS`, `SDSS`, `not_available` |
+| `specid_values` | Идентификаторы спектров, вошедших в итоговую скорость. У повторных наблюдений они разные. `0` - спектра 6dFGS нет |
 
-## Магазин
-
-| Столбец | Описание |
-| --- | --- |
-| `Department Id` | Код отдела магазина |
-| `Department Name` | Название отдела магазина |
-| `Latitude` | Широта расположения магазина |
-| `Longitude` | Долгота расположения магазина |
-
-## Товар
+## Наблюдение
 
 | Столбец | Описание |
 | --- | --- |
-| `Product Card Id` | Код товара |
-| `Product Name` | Название товара |
-| `Product Description` | Описание товара |
-| `Product Price` | Цена товара |
-| `Product Image` | Ссылка на страницу просмотра и покупки товара |
-| `Product Status` | Наличие на складе: `1` — нет в наличии, `0` — товар доступен |
-| `Product Category Id` | Код категории товара |
-| `Category Id` | Код категории товара |
-| `Category Name` | Название категории товара |
-| `Order Item Cardprod Id` | Код товара, полученный через RFID-считыватель |
+| `original_weight` | Исходный вес цели в первом раунде распределения волокон спектрографа. Это приоритет наблюдения, не физическая величина. В файле значения от `2` до `8` |
+

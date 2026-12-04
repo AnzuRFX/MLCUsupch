@@ -1,4 +1,5 @@
 ﻿# Собирает .venv из requirements.txt. Python 3.12 скачивает uv, если его нет.
+# В requirements.txt есть pyarrow: через него pandas читает и пишет parquet.
 $ErrorActionPreference = 'Stop'
 
 $Root = Split-Path -Parent $PSScriptRoot
