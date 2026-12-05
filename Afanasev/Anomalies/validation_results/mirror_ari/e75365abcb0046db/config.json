@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "input_sha256": "f02aacc7fb658ca7e813defac61052418aa19fc83bf0fdbd5a47f6f83f5af4bd",
+  "radius_arcsec": 5.0,
+  "batch_size": 1000,
+  "maxrec": 100000,
+  "reference_mode": "supercosmos",
+  "quasar_is_galaxy": false,
+  "gaia_url": "https://gaia.ari.uni-heidelberg.de/tap",
+  "simbad_url": "https://simbad.cfa.harvard.edu/simbad/sim-tap",
+  "limit": null
+}
