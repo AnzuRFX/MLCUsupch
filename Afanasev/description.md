@@ -17,4 +17,4 @@
 
 Ссылка на таблицу: https://docs.google.com/spreadsheets/d/1G41wtcs_WazCMAUTuFs-zQhSBinl4YBAyMAgDIz83gY/edit?gid=667813734#gid=667813734
 
-Номер нашей сторки:
+Номер нашей сторки: 24
