@@ -1,6 +1,6 @@
 # Красное смещение галактик по данным 6dFGS
 
-[Итоговый ноутбук](notebooks/01_final.ipynb) · [Презентация](ML, Красное смещение, Презентация-1.pdf) · [Таблица экспериментов](https://docs.google.com/spreadsheets/d/1OilciZBXueO2_dv6Zgp_e4zKJWVDehvK8raySmLUaDU/edit#gid=46262101) · [Журнал в CSV](results/team.csv)
+[Итоговый ноутбук](notebooks/01_final.ipynb) · [Презентация](presentation.pdf) · [Таблица экспериментов](https://docs.google.com/spreadsheets/d/1OilciZBXueO2_dv6Zgp_e4zKJWVDehvK8raySmLUaDU/edit#gid=46262101) · [Журнал в CSV](results/team.csv)
 
 Мы оценивали красное смещение галактик по яркости в двух полосах, положению на небе и поглощению света в Млечном Пути. Такой прогноз позволяет предварительно отбирать объекты для спектроскопических наблюдений.
 
