@@ -1,0 +1,165 @@
+﻿Автор,Модель,Препроцессинг,"MAE на validation, км/с","MAE на test, км/с"
+Артур,"Autogluon: {'presets': 'best_quality', 'time_limit': 3600 * 10}","- добавление признака цвета
+- поправка на поглощение
+- Таргет asinh(y/v0), v0=100
+- синус и косинус RA
+- произведения: ra_sin × dec, ra_cos × dec",4638.9,4652.71
+Руслан,"XGBoost (optuna): {'n_estimators': 2000, 'learning_rate': 0.04857972332655971, 'max_depth': 10}","- добавление признака цвета: color = bj − rf
+- галактическая сфера: gal_x = b_cos × l_cos, gal_y = b_cos × l_sin, gal_z = b_sin
+- экваториальная сфера: coord_x = dec_cos × ra_cos, coord_y = dec_cos × ra_sin, coord_z = dec_sin
+- модуль галактической широты: abs_bii = |b|
+- bj минус медиана bj у 8 ближайших соседей на небе, без самой галактики
+- цвет минус медиана цвета у тех же 8 соседей
+- плотность: число других галактик в радиусе 1° на квадратный градус",4645.27,4662.22
+Артур,"LightGBM (optuna): {'objective': 'regression_l1', 'n_estimators': 1850, 'learning_rate': 0.032375549781748045, 'num_leaves': 121, 'min_child_samples': 59, 'reg_lambda': 1.0090176638611814}
+","- добавление признака цвета
+- поправка на поглощение
+- Таргет asinh(y/v0), v0=100
+- синус и косинус RA
+- произведения: ra_sin × dec, ra_cos × dec",4668.5,4673.83
+Руслан,"XGBoost (optuna): {'n_estimators': 2000, 'learning_rate': 0.04857972332655971, 'max_depth': 10}","- добавление признака цвета
+- галактическая сфера: gal_x = b_cos × l_cos, gal_y = b_cos × l_sin, gal_z = b_sin",4670.22,
+Артур,"Autogluon: {'presets': 'best_quality', 'time_limit': 3600 * 7}",Исходные признаки,4751.56,
+Руслан,"XGBoost (optuna): {'n_estimators': 2000, 'learning_rate': 0.04857972332655971, 'max_depth': 10}","Исходные признаки, таргет asinh",4763.41,
+Артур,"LightGBM (optuna): {'n_estimators': 1900, 'learning_rate': 0.012075550923509242, 'num_leaves': 113, 'min_child_samples': 80, 'reg_lambda': 0.02952119403214338}
+","- добавление признака цвета
+- поправка на поглощение
+- Таргет asinh(y/v0), v0=100
+- синус и косинус RA
+- произведения: ra_sin × dec, ra_cos × dec",4891.62,
+Илья,LightGBM,Импутация; цвет bj_mag - rf_mag,4912.84,
+Артур,"LightGBM (optuna): {'n_estimators': 1400, 'learning_rate': 0.014643600082165193, 'num_leaves': 127, 'min_child_samples': 191, 'reg_lambda': 7.1681144302478925}
+","sin/cos RA; произведения: ra_sin × dec, ra_cos × dec",4921.79,
+Артур,"LightGBM (optuna): {'n_estimators': 1400, 'learning_rate': 0.014643600082165193, 'num_leaves': 127, 'min_child_samples': 191, 'reg_lambda': 7.1681144302478925}
+",sin/cos RA; произведение: rf_mag × ra_sin,4922.16,
+Артур,"LightGBM (optuna): {'n_estimators': 1400, 'learning_rate': 0.014643600082165193, 'num_leaves': 127, 'min_child_samples': 191, 'reg_lambda': 7.1681144302478925}
+",sin/cos RA; произведение: dec × ra_sin,4923.57,
+Артур,"LightGBM (optuna): {'n_estimators': 1400, 'learning_rate': 0.014643600082165193, 'num_leaves': 127, 'min_child_samples': 191, 'reg_lambda': 7.1681144302478925}
+",sin/cos RA; произведение: bj_mag × ra_sin,4925.11,
+Артур,"LightGBM (optuna): {'n_estimators': 1400, 'learning_rate': 0.014643600082165193, 'num_leaves': 127, 'min_child_samples': 191, 'reg_lambda': 7.1681144302478925}
+",sin/cos RA; произведение: ra_sin × ra_cos,4925.33,
+Артур,"LightGBM (optuna): {'n_estimators': 1400, 'learning_rate': 0.014643600082165193, 'num_leaves': 127, 'min_child_samples': 191, 'reg_lambda': 7.1681144302478925}
+","sin/cos RA; произведения: av × dec, av × bj_mag, av × rf_mag, av × ra_sin, av × ra_cos, dec × bj_mag, dec × rf_mag, dec × ra_sin, dec × ra_cos, bj_mag × rf_mag, bj_mag × ra_sin, bj_mag × ra_cos, rf_mag × ra_sin, rf_mag × ra_cos, ra_sin × ra_cos",4926.23,
+Артур,"LightGBM (optuna): {'n_estimators': 1400, 'learning_rate': 0.014643600082165193, 'num_leaves': 127, 'min_child_samples': 191, 'reg_lambda': 7.1681144302478925}
+",sin/cos RA; произведение: dec × bj_mag,4926.8,
+Артур,"LightGBM (optuna): {'n_estimators': 1400, 'learning_rate': 0.014643600082165193, 'num_leaves': 127, 'min_child_samples': 191, 'reg_lambda': 7.1681144302478925}
+",sin/cos RA; произведение: dec × rf_mag,4930.28,
+Артур,"LightGBM (optuna): {'n_estimators': 1400, 'learning_rate': 0.014643600082165193, 'num_leaves': 127, 'min_child_samples': 191, 'reg_lambda': 7.1681144302478925}
+",Исходные признаки,4931.33,
+Артур,"LightGBM (optuna): {'n_estimators': 1400, 'learning_rate': 0.014643600082165193, 'num_leaves': 127, 'min_child_samples': 191, 'reg_lambda': 7.1681144302478925}
+","sin/cos RA; произведения: dec × bj_mag, dec × rf_mag",4931.45,
+Артур,"LightGBM (optuna): {'n_estimators': 1400, 'learning_rate': 0.014643600082165193, 'num_leaves': 127, 'min_child_samples': 191, 'reg_lambda': 7.1681144302478925}
+",sin/cos RA; произведение: bj_mag × ra_cos,4932.12,
+Артур,"LightGBM (optuna): {'n_estimators': 1400, 'learning_rate': 0.014643600082165193, 'num_leaves': 127, 'min_child_samples': 191, 'reg_lambda': 7.1681144302478925}
+",sin/cos RA; произведение: av × bj_mag,4932.16,
+Артур,"LightGBM (optuna): {'n_estimators': 1400, 'learning_rate': 0.014643600082165193, 'num_leaves': 127, 'min_child_samples': 191, 'reg_lambda': 7.1681144302478925}
+",Кодирование координат: sin/cos RA,4932.33,
+Артур,"LightGBM (optuna): {'n_estimators': 1400, 'learning_rate': 0.014643600082165193, 'num_leaves': 127, 'min_child_samples': 191, 'reg_lambda': 7.1681144302478925}
+",Кодирование координат: sin/cos RA и Dec,4932.33,
+Артур,"LightGBM (optuna): {'n_estimators': 1400, 'learning_rate': 0.014643600082165193, 'num_leaves': 127, 'min_child_samples': 191, 'reg_lambda': 7.1681144302478925}
+",sin/cos RA; произведение: dec × ra_cos,4932.57,
+Артур,"LightGBM (optuna): {'n_estimators': 1400, 'learning_rate': 0.014643600082165193, 'num_leaves': 127, 'min_child_samples': 191, 'reg_lambda': 7.1681144302478925}
+",sin/cos RA; произведение: av × dec,4932.74,
+Артур,"LightGBM (optuna): {'n_estimators': 1400, 'learning_rate': 0.014643600082165193, 'num_leaves': 127, 'min_child_samples': 191, 'reg_lambda': 7.1681144302478925}
+","sin/cos RA; произведения: ra_sin × bj_mag, ra_sin × rf_mag, ra_cos × bj_mag, ra_cos × rf_mag",4933.07,
+Артур,"LightGBM (optuna): {'n_estimators': 1400, 'learning_rate': 0.014643600082165193, 'num_leaves': 127, 'min_child_samples': 191, 'reg_lambda': 7.1681144302478925}
+",sin/cos RA; произведение: av × rf_mag,4933.72,
+Артур,"LightGBM (optuna): {'n_estimators': 1400, 'learning_rate': 0.014643600082165193, 'num_leaves': 127, 'min_child_samples': 191, 'reg_lambda': 7.1681144302478925}
+","sin/cos RA; произведения: dec × bj_mag, dec × rf_mag, ra_sin × bj_mag, ra_sin × rf_mag, ra_cos × bj_mag, ra_cos × rf_mag",4933.98,
+Илья,CatBoost,Импутация; цвет bj_mag - rf_mag,4934.36,
+Артур,"LightGBM (optuna): {'n_estimators': 1400, 'learning_rate': 0.014643600082165193, 'num_leaves': 127, 'min_child_samples': 191, 'reg_lambda': 7.1681144302478925}
+",Исходные признаки,4936.05,
+Артур,"LightGBM (optuna): {'n_estimators': 1400, 'learning_rate': 0.014643600082165193, 'num_leaves': 127, 'min_child_samples': 191, 'reg_lambda': 7.1681144302478925}
+",sin/cos RA; произведение: av × ra_sin,4937.93,
+Артур,"LightGBM (optuna): {'n_estimators': 1400, 'learning_rate': 0.014643600082165193, 'num_leaves': 127, 'min_child_samples': 191, 'reg_lambda': 7.1681144302478925}
+",sin/cos RA; произведение: av × ra_cos,4939.14,
+Артур,"LightGBM (optuna): {'n_estimators': 1400, 'learning_rate': 0.014643600082165193, 'num_leaves': 127, 'min_child_samples': 191, 'reg_lambda': 7.1681144302478925}
+",sin/cos RA; произведение: rf_mag × ra_cos,4939.75,
+Артур,"LightGBM (optuna): {'n_estimators': 1400, 'learning_rate': 0.014643600082165193, 'num_leaves': 127, 'min_child_samples': 191, 'reg_lambda': 7.1681144302478925}
+","sin/cos RA; произведения: av × bj_mag, av × rf_mag",4939.88,
+Артур,"LightGBM (optuna): {'n_estimators': 1400, 'learning_rate': 0.014643600082165193, 'num_leaves': 127, 'min_child_samples': 191, 'reg_lambda': 7.1681144302478925}
+","sin/cos RA; произведения: ra_sin × av, ra_cos × av",4944.69,
+Артур,"LightGBM (optuna): {'n_estimators': 1400, 'learning_rate': 0.014643600082165193, 'num_leaves': 127, 'min_child_samples': 191, 'reg_lambda': 7.1681144302478925}
+",sin/cos RA; произведение: bj_mag × rf_mag,4945.97,
+Илья,LightGBM,Импутация; поправка на экстинкцию,4973.28,
+Илья,LightGBM,Исходные признаки; asinh: v0=100 для целевой переменной,4993.95,
+Артур,"Random Forest (optuna): {'n_estimators': 850, 'max_depth': 50, 'min_samples_split': 3, 'min_samples_leaf': 5, 'max_features': 0.744563006803416}",Исходные признаки,4995.62,
+Илья,kNN,Импутация; цвет bj_mag - rf_mag; StandardScaler,4996.67,
+Илья,LightGBM,Импутация; перевод величин в потоки,4997.8,
+Илья,LightGBM,Исходные признаки; asinh: v0=5000 для целевой переменной,4998.09,
+Илья,LightGBM,Исходные признаки,4998.49,
+Илья,LightGBM,log1p(av),4998.49,
+Илья,LightGBM,Замена нулевой фотометрии медианой,4998.49,
+Илья,LightGBM,Исходные признаки; asinh: v0=10000 для целевой переменной,4999.68,
+Илья,LightGBM,Исходные признаки; asinh: v0=1000 для целевой переменной,5000.42,
+Илья,LightGBM,Исходные признаки; asinh: v0=30000 для целевой переменной,5001.12,
+Илья,LightGBM,"Декартовы координаты вместо ra, dec",5002.81,
+Илья,LightGBM,Исходные признаки; asinh: v0=500 для целевой переменной,5003.07,
+Илья,Random Forest,Импутация; цвет bj_mag - rf_mag,5009.56,
+Илья,CatBoost,Импутация; поправка на экстинкцию,5016.88,
+Илья,CatBoost,Исходные признаки; asinh: v0=1000 для целевой переменной,5038.91,
+Илья,CatBoost,Исходные признаки; asinh: v0=500 для целевой переменной,5040.95,
+Илья,CatBoost,"Декартовы координаты вместо ra, dec",5042.87,
+Илья,Random Forest,Импутация; поправка на экстинкцию,5043.24,
+Илья,CatBoost,Исходные признаки; asinh: v0=100 для целевой переменной,5044.42,
+Илья,CatBoost,Исходные признаки; asinh: v0=10000 для целевой переменной,5047.89,
+Илья,CatBoost,Исходные признаки; asinh: v0=5000 для целевой переменной,5051.76,
+Илья,Random Forest,Исходные признаки; asinh: v0=30000 для целевой переменной,5051.77,
+Илья,Random Forest,Импутация; перевод величин в потоки,5060.72,
+Илья,CatBoost,Исходные признаки; asinh: v0=30000 для целевой переменной,5061.58,
+Илья,Random Forest,log1p(av),5061.68,
+Илья,Random Forest,Исходные признаки,5061.8,
+Илья,Random Forest,Замена нулевой фотометрии медианой,5061.8,
+Илья,Random Forest,"Декартовы координаты вместо ra, dec",5064.5,
+Илья,CatBoost,Импутация; перевод величин в потоки,5066.96,
+Илья,CatBoost,Исходные признаки,5068.5,
+Илья,CatBoost,log1p(av),5068.5,
+Илья,CatBoost,Замена нулевой фотометрии медианой,5068.5,
+Илья,Random Forest,Исходные признаки; asinh: v0=10000 для целевой переменной,5073.86,
+Илья,Random Forest,Исходные признаки; asinh: v0=5000 для целевой переменной,5099.15,
+Илья,Random Forest,Исходные признаки; asinh: v0=1000 для целевой переменной,5133.92,
+Илья,kNN,Импутация; поправка на экстинкцию; StandardScaler,5137.01,
+Илья,kNN,Исходные признаки; asinh: v0=30000 для целевой переменной; StandardScaler,5138,
+Илья,kNN,Исходные признаки; StandardScaler,5145.03,
+Илья,kNN,Замена нулевой фотометрии медианой; StandardScaler,5145.03,
+Илья,kNN,Исходные признаки; StandardScaler,5145.03,
+Илья,Random Forest,Исходные признаки; asinh: v0=500 для целевой переменной,5151.88,
+Илья,Random Forest,Исходные признаки; asinh: v0=100 для целевой переменной,5156.95,
+Илья,kNN,Исходные признаки; asinh: v0=10000 для целевой переменной; StandardScaler,5158.34,
+Илья,kNN,log1p(av); StandardScaler,5171.58,
+Илья,kNN,"Декартовы координаты вместо ra, dec; StandardScaler",5172.49,
+Илья,kNN,Исходные признаки; asinh: v0=5000 для целевой переменной; StandardScaler,5175.88,
+Илья,kNN,Исходные признаки; RobustScaler,5180.25,
+Илья,kNN,Исходные признаки; asinh: v0=1000 для целевой переменной; StandardScaler,5201.78,
+Илья,kNN,Исходные признаки; asinh: v0=500 для целевой переменной; StandardScaler,5208.48,
+Илья,kNN,Исходные признаки; asinh: v0=100 для целевой переменной; StandardScaler,5222.69,
+Илья,Decision Tree,Импутация; поправка на экстинкцию,5275.07,
+Илья,Decision Tree,Импутация; цвет bj_mag - rf_mag,5313.01,
+Илья,Decision Tree,Исходные признаки; asinh: v0=10000 для целевой переменной,5403.91,
+Илья,Decision Tree,Исходные признаки; asinh: v0=30000 для целевой переменной,5410.97,
+Илья,Decision Tree,Исходные признаки,5467.02,
+Илья,Decision Tree,log1p(av),5467.02,
+Илья,Decision Tree,Замена нулевой фотометрии медианой,5467.02,
+Илья,Decision Tree,Импутация; перевод величин в потоки,5467.1,
+Илья,Decision Tree,"Декартовы координаты вместо ra, dec",5467.6,
+Илья,Decision Tree,Исходные признаки; asinh: v0=1000 для целевой переменной,5477.59,
+Илья,Decision Tree,Исходные признаки; asinh: v0=500 для целевой переменной,5478.78,
+Илья,Decision Tree,Исходные признаки; asinh: v0=5000 для целевой переменной,5481.34,
+Илья,Decision Tree,Исходные признаки; asinh: v0=100 для целевой переменной,5490.16,
+Илья,Linear Regression,StandardScaler; полиномиальные признаки степени 2,5573.55,
+Илья,kNN,Импутация; перевод величин в потоки; StandardScaler,5598.06,
+Илья,Linear Regression,Исходные признаки; asinh: v0=5000 для целевой переменной,5705.12,
+Илья,Linear Regression,Исходные признаки; asinh: v0=1000 для целевой переменной,5707.6,
+Илья,Linear Regression,Исходные признаки; asinh: v0=500 для целевой переменной,5710.25,
+Илья,Linear Regression,Исходные признаки; asinh: v0=100 для целевой переменной,5715.5,
+Илья,Linear Regression,Исходные признаки; asinh: v0=10000 для целевой переменной,5726.46,
+Илья,Linear Regression,Исходные признаки; asinh: v0=30000 для целевой переменной,5833.85,
+Илья,Linear Regression,log1p(av),5949.56,
+Илья,Linear Regression,"Декартовы координаты вместо ra, dec",5977.12,
+Илья,Linear Regression,Исходные признаки,5987.57,
+Илья,Linear Regression,Замена нулевой фотометрии медианой,5987.57,
+Илья,Linear Regression,Импутация; цвет bj_mag - rf_mag,5987.57,
+Илья,Linear Regression,Импутация; поправка на экстинкцию,5987.57,
+Илья,kNN,Исходные признаки; без масштабирования,6014.82,
+Илья,Linear Regression,Импутация; перевод величин в потоки,7623.57,
+Илья,Dummy (медиана),Исходные признаки,7727.43,
